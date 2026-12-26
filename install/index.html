@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0E0D0B" />
+<meta name="robots" content="noindex" />
+<meta name="referrer" content="no-referrer" />
+<title>Test build for iPhone &mdash; Stub</title>
+<link rel="icon" type="image/png" href="/icon-192.png?v=2" />
+<style>
+  :root { --bg:#0E0D0B; --cream:#F4EDE2; --muted:#A79D91; --gold:#D4A574; --border:#2A2521; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { background:var(--bg); color:var(--cream); font-family:system-ui,-apple-system,'Segoe UI',sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:460px; margin:0 auto; padding:40px 24px 64px; }
+  .mark { font-size:26px; font-weight:700; letter-spacing:-0.5px; margin-bottom:32px; }
+  .mark span { color:var(--gold); }
+  h1 { font-size:28px; font-weight:700; letter-spacing:-0.5px; line-height:1.2; }
+  h2 { font-size:17px; font-weight:600; margin:36px 0 10px; }
+  p, li { color:var(--muted); font-size:16px; line-height:1.55; }
+  p { margin:12px 0; }
+  ol { padding-left:22px; }
+  li { margin:8px 0; }
+  b { color:var(--cream); font-weight:600; }
+  .btn { display:block; width:100%; min-height:52px; margin:24px 0; padding:14px 20px; border:0; border-radius:14px; background:var(--gold); color:var(--bg); font:600 17px/24px inherit; font-family:inherit; text-align:center; text-decoration:none; cursor:pointer; }
+  .id { margin:20px 0 0; padding:16px; border:1px solid var(--border); border-radius:14px; font:600 17px/1.5 ui-monospace,Menlo,monospace; color:var(--cream); overflow-wrap:anywhere; user-select:all; -webkit-user-select:all; }
+  .qr { width:100%; max-width:320px; margin:24px auto; padding:16px; border-radius:14px; background:#fff; }
+  .qr svg { display:block; width:100%; height:auto; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark">stub<span>.</span></div>
+
+  <section id="ask" hidden>
+    <h1>Show this iPhone&rsquo;s device ID</h1>
+    <p id="failed" hidden><b>The phone did not send its ID.</b> Please try once more.</p>
+    <p>A test build only installs on an iPhone whose device ID is known before the build is made. The iPhone asks you before it answers, and the ID is shown only here.</p>
+    <a class="btn" href="/install/device">Show the device ID</a>
+    <ol>
+      <li>Tap the button, then <b>Allow</b>.</li>
+      <li>Open the <b>Settings</b> app and tap <b>Profile Downloaded</b> near the top.</li>
+      <li>Tap <b>Install</b> and enter the iPhone&rsquo;s passcode. &ldquo;Not Signed&rdquo; is normal here.</li>
+      <li>Safari opens again and shows the ID.</li>
+    </ol>
+  </section>
+
+  <section id="device" hidden>
+    <h1>This iPhone&rsquo;s device ID</h1>
+    <div class="id" id="udid"></div>
+    <button class="btn" id="copy" type="button">Copy</button>
+    <p>Need it on another phone? Scan this with its camera.</p>
+    <div class="qr" id="udid-qr"></div>
+  </section>
+
+  <section id="get" hidden>
+    <h1>Install Stub <span id="version"></span></h1>
+    <a class="btn" id="go">Install</a>
+    <ol>
+      <li>Tap <b>Install</b>, then <b>Install</b> again when the iPhone asks. Stub appears on the Home Screen.</li>
+      <li>Open Stub. If it says that <b>Developer Mode</b> is required, open <b>Settings &rsaquo; Privacy &amp; Security &rsaquo; Developer Mode</b> and turn it on.</li>
+      <li>The iPhone restarts. Unlock it and tap <b>Turn On</b>. This is needed only once.</li>
+    </ol>
+  </section>
+
+  <section id="other" hidden>
+    <h1>Open this page on the iPhone</h1>
+    <p>Point the iPhone&rsquo;s camera at this code and open the link in Safari.</p>
+    <div class="qr" id="page-qr"></div>
+  </section>
+</main>
+<script src="/install/qrcode.js"></script>
+<script>
+  const show = (id) => { document.getElementById(id).hidden = false; };
+  const drawQr = (id, text) => {
+    const qr = qrcode(0, 'L');
+    qr.addData(text);
+    qr.make();
+    document.getElementById(id).innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
+  };
+
+  function render() {
+    document.querySelectorAll('section').forEach((s) => { s.hidden = true; });
+    const query = new URLSearchParams(location.search);
+    const udid = query.get('udid') || '';
+    const build = location.hash.match(/^#(\d+(?:\.\d+){1,3})\/([A-Za-z0-9_.-]{20,4000})$/);
+
+    if (/^[0-9A-F-]{25,40}$/.test(udid)) {
+      // Keep the ID out of the address bar and the history.
+      history.replaceState(null, '', '/install/');
+      document.getElementById('udid').textContent = udid;
+      drawQr('udid-qr', udid);
+      document.getElementById('copy').onclick = async (e) => {
+        await navigator.clipboard.writeText(udid);
+        e.target.textContent = 'Copied';
+      };
+      show('device');
+    } else if (!/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+      drawQr('page-qr', location.href);
+      show('other');
+    } else if (build) {
+      const manifest = `${location.origin}/install/manifest/${build[1]}/${build[2]}`;
+      document.getElementById('version').textContent = build[1];
+      document.getElementById('go').href = `itms-services://?action=download-manifest&url=${encodeURIComponent(manifest)}`;
+      show('get');
+    } else {
+      if (query.has('error')) show('failed');
+      show('ask');
+    }
+  }
+  addEventListener('hashchange', render);
+  render();
+</script>
+</body>
+</html>
