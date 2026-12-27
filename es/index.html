@@ -33,7 +33,8 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--bg); color: var(--cream); font-family: 'Geist', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  body { overflow-x: hidden; }
+  html { overflow-x: hidden; max-width: 100%; }
+  body { overflow-x: hidden; max-width: 100%; }
   a { color: var(--gold); text-decoration: none; }
   a:hover { text-decoration: underline; }
 
@@ -257,7 +258,7 @@
   <div class="container hero-grid">
     <div>
       <h1>Encuentra todas tus <em>deducciones.</em></h1>
-      <p class="lede">Fotografía cualquier recibo. La IA lo extrae en dos segundos y lo asigna a la línea correcta del Anexo C. Los trabajadores independientes recuperan <strong>más de $1,200</strong> en deducciones extra cada año.</p>
+      <p class="lede">Fotografía cualquier recibo. La IA lo extrae en dos segundos y lo asigna a la línea correcta del Anexo C. Así, cada deducción que reclamas tiene su comprobante.</p>
       <div class="ctas">
         <a href="https://apps.apple.com/app/id6778758310" class="cta gold">Descargar para iPhone →</a>
         <a href="https://play.google.com/store/apps/details?id=com.stubx.app" class="cta outline">Descargar para Android</a>
@@ -278,7 +279,7 @@
 <section class="stats">
   <div class="container stats-grid">
     <div><div class="stat-num">2 seg</div><div class="stat-text">para extraer un recibo</div></div>
-    <div><div class="stat-num">$1,200+</div><div class="stat-text">deducciones extra promedio al año</div></div>
+    <div><div class="stat-num">15</div><div class="stat-text">escaneos gratis cada mes</div></div>
     <div><div class="stat-num">$79/año</div><div class="stat-text">Pro · se paga solo con un recibo</div></div>
   </div>
 </section>
@@ -368,7 +369,7 @@
     <h2 class="section-title">Algunas <em>cosas.</em></h2>
     <div class="faq-grid">
       <div class="faq-item"><div class="faq-q">¿Cómo funciona la extracción con IA?</div><div class="faq-a">Cuando escaneas un recibo, la imagen se envía a un modelo de IA seguro que lee el comercio, el monto, los artículos y la fecha, y lo asigna a la categoría fiscal correcta. Todo tarda unos 2 segundos. La imagen no se guarda en nuestros servidores — una vez que regresan los datos estructurados, ahí termina.</div></div>
-      <div class="faq-item"><div class="faq-q">¿Sirve si me hacen una auditoría?</div><div class="faq-a">Sí. El IRS acepta recibos digitales siempre que muestren comercio, fecha y monto — que es justo lo que Stub captura y guarda por cada recibo. Puedes exportar todo a PDF/CSV al final del año para tus registros.</div></div>
+      <div class="faq-item"><div class="faq-q">¿Sirve si me hacen una auditoría?</div><div class="faq-a">Te da los registros que pide el IRS. El IRS acepta recibos digitales claros y completos, y Stub guarda la foto, el comercio, la fecha y el monto de cada uno. Agrega el propósito de negocio cuando no sea evidente y exporta todo a PDF/CSV al final del año. Ninguna app puede prometer cómo termina una auditoría.</div></div>
       <div class="faq-item"><div class="faq-q">¿Reemplaza a mi contador?</div><div class="faq-a">No, y no pretendemos hacerlo. Stub es la parte que le tomaba a tu contador seis horas y $400 (clasificar y categorizar). Tu contador sigue presentando tu declaración. Solo estará mucho más contento cuando abra tu archivo.</div></div>
       <div class="faq-item"><div class="faq-q">&iquest;Y si no estoy en Estados Unidos?</div><div class="faq-a">Stub est&aacute; hecho para el Schedule C de Estados Unidos. Si declaras impuestos en EE. UU. pero tienes recibos del extranjero, escan&eacute;alos como cualquier otro &mdash; la app lee el recibo, te recuerda convertir el monto a d&oacute;lares (USD) y lo asigna a la categor&iacute;a correcta del Schedule C. Si no est&aacute;s sujeto a las leyes fiscales de EE. UU., de todas formas puedes escanear, editar y exportar todo; solo que la categorizaci&oacute;n autom&aacute;tica no coincidir&aacute; con el formulario fiscal de tu pa&iacute;s.</div></div>
       <div class="faq-item"><div class="faq-q">¿Está toda la app en español?</div><div class="faq-a">Sí. Toda la interfaz, las categorías, los informes y hasta los análisis de IA están en español. La app detecta el idioma de tu teléfono automáticamente, y puedes cambiarlo cuando quieras en Ajustes.</div></div>
@@ -408,6 +409,8 @@
 <p>Cuando escaneas un recibo, Stub envía la imagen del recibo a un proveedor de IA externo (Anthropic) para extraer el comercio, el monto, los artículos y la categoría fiscal. La imagen se procesa y se devuelve una respuesta estructurada. Anthropic no conserva las imágenes de tus recibos para fines de entrenamiento. Puedes leer la política de Anthropic en <a href="https://www.anthropic.com/privacy" target="_blank">anthropic.com/privacy</a>.</p>
 
 <p>No guardamos la imagen del recibo en nuestros servidores. La imagen sale de tu dispositivo, la procesa la IA, el resultado estructurado regresa a tu dispositivo y ahí termina todo.</p>
+
+<p>Para evitar abusos, nuestros servidores cuentan cuántas solicitudes llegan desde una dirección de internet. La cuenta se guarda un día como máximo y no se vincula contigo, con tus recibos ni con tus viajes.</p>
 
 <p>Si guardas un recibo en moneda extranjera, Stub también consulta el tipo de cambio de ese día en <strong>Frankfurter</strong> (frankfurter.dev), un servicio abierto de tipos de cambio basado en las tasas de referencia del Banco Central Europeo, para mostrar un estimado informativo en USD. Esa consulta contiene solo la moneda, la fecha del recibo y el monto &mdash; nunca el comercio, los artículos ni nada que te identifique.</p>
 
